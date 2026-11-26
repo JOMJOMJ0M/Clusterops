@@ -5,12 +5,12 @@ model_list:
       model: hosted_vllm/Qwen/Qwen2.5-0.5B-Instruct
       api_base: http://vllm:8000/v1
       api_key: dummy
-
-  # Optional: Route to external providers through the same gateway
-  - model_name: gpt-4o
+      
+  - model_name: Smol360
     litellm_params:
-      model: openai/gpt-4o
-      api_key: os.environ/OPENAI_API_KEY
+      model: hosted_vllm/HuggingFaceTB/SmolLM2-360M-Instruct
+      api_base: http://vllm-smol360:8000/v1
+      api_key: dummy
 
 litellm_settings:
   # Optional: Set a default model to use when no model is specified in the request

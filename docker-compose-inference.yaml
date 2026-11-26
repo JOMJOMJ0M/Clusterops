@@ -46,6 +46,8 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
 ## vllm
+
+## qwen
   vllm:
     image: vllm/vllm-openai:latest
     networks:
@@ -62,8 +64,38 @@ services:
     ipc: host
     command: >
       --model Qwen/Qwen2.5-0.5B-Instruct
-      --max-model-len 4096
-      --gpu-memory-utilization 0.80
+      --max-model-len 1024
+      --gpu-memory-utilization 0.40
+      --max-num-seqs 8
+      --enforce-eager
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+
+  ## SmolLM2-360M
+  vllm-smol360:
+    image: vllm/vllm-openai:latest
+    networks:
+      - clusteropsnet
+    container_name: vllm-smol360
+    ports:
+      - "8002:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface:z
+    environment:
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN:-}
+    ipc: host
+    command: >
+      --model HuggingFaceTB/SmolLM2-360M-Instruct
+      --max-model-len 1024
+      --gpu-memory-utilization 0.40
+      --max-num-seqs 8
+      --enforce-eager
     deploy:
       resources:
         reservations:
