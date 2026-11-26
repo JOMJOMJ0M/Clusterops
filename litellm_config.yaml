@@ -1,0 +1,21 @@
+model_list:
+  # Route to a local vLLM container (using the service name 'vllm')
+  - model_name: qwen
+    litellm_params:
+      model: hosted_vllm/Qwen/Qwen2.5-0.5B-Instruct
+      api_base: http://vllm:8000/v1
+      api_key: dummy
+
+  # Optional: Route to external providers through the same gateway
+  - model_name: gpt-4o
+    litellm_params:
+      model: openai/gpt-4o
+      api_key: os.environ/OPENAI_API_KEY
+
+litellm_settings:
+  # Optional: Set a default model to use when no model is specified in the request
+  callbacks: ["prometheus"]
+  require_auth_for_metrics_endpoint: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
