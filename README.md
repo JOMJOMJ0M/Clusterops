@@ -3,6 +3,11 @@
 A local GPU-accelerated AI infrastructure platform for serving,
 routing, monitoring, and load testing large language models with LiteLLM.
 
+
+<img width="2557" height="1336" alt="image" src="https://github.com/user-attachments/assets/50c7eb21-e8e0-42c9-9ed6-b4dc431cd033" />
+(Grafana dashboards)
+
+
 ## Technology Stack
 
 - Docker and Docker Compose - Container orchestration
