@@ -1,0 +1,13 @@
+apiVersion: v1
+data:
+  config.yaml: "model_list:\n  # Route to a local vLLM container (using the service
+    name 'vllm')\n  - model_name: qwen\n    litellm_params:\n      model: hosted_vllm/Qwen/Qwen2.5-0.5B-Instruct\n
+    \     api_base: http://vllm:8000/v1\n      api_key: dummy\n      \n  - model_name:
+    Smol360\n    litellm_params:\n      model: hosted_vllm/HuggingFaceTB/SmolLM2-360M-Instruct\n
+    \     api_base: http://vllm-smol360:8000/v1\n      api_key: dummy\n\nlitellm_settings:\n
+    \ # Optional: Set a default model to use when no model is specified in the request\n
+    \ callbacks: [\"prometheus\"]\n  require_auth_for_metrics_endpoint: false\n\ngeneral_settings:\n
+    \ master_key: os.environ/LITELLM_MASTER_KEY\n"
+kind: ConfigMap
+metadata:
+  name: litellm-config

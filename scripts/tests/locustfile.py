@@ -10,7 +10,7 @@ dotenv.load_dotenv()
 API_KEY = os.getenv("LITELLM_LOAD_TEST_KEY")
 
 class InferenceUser(HttpUser):
-    host = "http://localhost:4000"
+    host = "http://192.168.49.2:30000"
     wait_time = between(1,5)
     MODELS = ["qwen", "Smol360"]
     

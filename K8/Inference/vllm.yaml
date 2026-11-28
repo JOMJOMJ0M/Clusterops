@@ -1,0 +1,191 @@
+## Qwen vLLM deployment
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: vllm
+
+  template:
+    metadata:
+      labels:
+        app: vllm
+
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:latest
+
+          ports:
+            - containerPort: 8000
+
+          env:
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: clusterops-secrets
+                  key: HF_TOKEN
+                  optional: true
+
+          args:
+            - --model
+            - Qwen/Qwen2.5-0.5B-Instruct
+            - --max-model-len
+            - "1024"
+            - --gpu-memory-utilization
+            - "0.40"
+            - --max-num-seqs
+            - "8"
+            - --enforce-eager
+
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+
+          volumeMounts:
+            - name: model-cache
+              mountPath: /root/.cache/huggingface
+
+            - name: shared-memory
+              mountPath: /dev/shm
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 120
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: qwen-cache
+
+        - name: shared-memory
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm
+spec:
+  type: ClusterIP
+  selector:
+    app: vllm
+  ports:
+    - port: 8000
+      targetPort: 8000
+
+
+## smol360 vLLM deployment
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-smol360
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: vllm-smol360
+
+  template:
+    metadata:
+      labels:
+        app: vllm-smol360
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: vllm-smol360
+          image: vllm/vllm-openai:latest
+
+          ports:
+            - containerPort: 8000
+
+          env:
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: clusterops-secrets
+                  key: HF_TOKEN
+                  optional: true
+
+          args:
+            - --model
+            - HuggingFaceTB/SmolLM2-360M-Instruct
+            - --max-model-len
+            - "1024"
+            - --gpu-memory-utilization
+            - "0.40"
+            - --max-num-seqs
+            - "8"
+            - --enforce-eager
+
+          resources:
+            limits:
+              nvidia.com/gpu: 1
+
+          volumeMounts:
+            - name: model-cache
+              mountPath: /root/.cache/huggingface
+
+            - name: shared-memory
+              mountPath: /dev/shm
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 120
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 5
+
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: smol360-cache
+
+        - name: shared-memory
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: vllm-smol360
+spec:
+  type: ClusterIP
+  selector:
+    app: vllm-smol360
+  ports:
+    - port: 8000
+      targetPort: 8000

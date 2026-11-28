@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: dcgm-exporter
+spec:
+  selector:
+    matchLabels:
+      app: dcgm-exporter
+
+  template:
+    metadata:
+      labels:
+        app: dcgm-exporter
+
+    spec:
+      enableServiceLinks: false
+
+      nodeSelector:
+        kubernetes.io/hostname: minikube
+
+      containers:
+        - name: dcgm-exporter
+          image: nvcr.io/nvidia/k8s/dcgm-exporter:4.6.1-4.8.4
+
+          ports:
+            - containerPort: 9400
+
+          env:
+            - name: NVIDIA_VISIBLE_DEVICES
+              value: "all"
+
+            - name: NVIDIA_DRIVER_CAPABILITIES
+              value: "compute,utility"
+
+          securityContext:
+            capabilities:
+              add:
+                - SYS_ADMIN
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dcgm-exporter
+spec:
+  type: ClusterIP
+
+  selector:
+    app: dcgm-exporter
+
+  ports:
+    - port: 9400
+      targetPort: 9400
