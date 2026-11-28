@@ -1,4 +1,4 @@
-# ClusterOps Mini
+# ClusterOps
 
 A local GPU-accelerated AI infrastructure platform for serving,
 routing, monitoring, and load testing large language models with LiteLLM.
