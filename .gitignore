@@ -3,3 +3,6 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+K8/Inference/secrets.yaml
+K8/Metrics/secrets.yaml
+*.rpm
