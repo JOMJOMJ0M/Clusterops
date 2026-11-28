@@ -1080,5 +1080,9 @@ Stopping Minikube preserves the existing cluster configuration and persistent ap
 minikube start
 kubectl get pods -w
 ```
+## Future Work
 
+- [ ] **Automated Deployment** - Develop an idempotent deployment script that automates cluster initialization, Secret generation, GPU configuration, Kubernetes workload deployment, and service readiness verification.
+- [ ] **Grafana Dashboard Provisioning** - Automatically provision the three existing Grafana dashboards during deployment, eliminating manual JSON imports.
+- [ ] **NVIDIA Run:AI Integration** - Integrate inference workloads with a Run:AI-enabled Kubernetes cluster to explore GPU scheduling, resource sharing, workload prioritization, and resource quotas.
 Do not use `minikube delete` unless intentionally removing the existing cluster and its associated local storage.
